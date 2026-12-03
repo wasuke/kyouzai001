@@ -246,8 +246,8 @@ function mouthTarget() {
   for (const sample of waveform) sum += sample * sample;
   const rms = Math.sqrt(sum / waveform.length);
 
-  // 小さな音を切り捨て、残った音量を口の開き具合 0〜1 に変換します。
-  return Math.min(1, Math.max(0, (rms - 0.012) * 6));
+  // 小さな音を切り捨て、残った音量を口の開き具合 0〜1 に変換します。式の最後の数字を変えると口の開き具合の感度を調整できます。
+  return Math.min(1, Math.max(0, (rms - 0.012) * 10));
 }
 
 setBusy(false);
