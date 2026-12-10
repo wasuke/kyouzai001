@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>声をつなぐ代理アバター</title>
+  <link rel="stylesheet" href="./style4.css">
+
+  <!-- import map は、JavaScript で使うライブラリ名と読み込み先を結びつけます。 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.177.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.177.0/examples/jsm/",
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="./main5.js"></script>
+
+
+  
+</head>
+<body>
+  <main>
+    <header>
+      <h1>声をつなぐ代理アバター</h1>
+      <p>マイクで話した言葉や入力した文章を、アバターが読み上げます。</p>
+    </header>
+
+    <div class="workspace">
+      <section class="avatar-panel" aria-label="アバター表示">
+        <div id="avatar-view">
+          <canvas id="avatar-canvas" aria-label="3Dアバター"></canvas>
+        </div>
+        <p id="model-status" role="status">アバターを読み込み中…</p>
+      </section>
+
+      <section class="controls" aria-label="音声の操作">
+        <button id="record-button" type="button" disabled>録音開始</button>
+        <p id="voice-status" role="status">状態：準備中</p>
+        <label for="transcript">認識結果・読み上げる文章</label>
+        <textarea id="transcript" rows="5" placeholder="ここに認識結果が表示されます。直接入力もできます。"></textarea>
+        <div class="speaker-setting">
+          <label for="speaker">話者番号</label>
+          <input type="number" id="speaker" value="3" min="0" step="1" required>
+        </div>
+        <button id="speak-button" type="button" disabled>入力した文章を読み上げる</button>
+        <audio id="audio-player" controls aria-label="生成した音声の再生"></audio>
+        <h2 id="log-heading">認識・エラーログ</h2>
+        <div id="voice-log" role="log" aria-labelledby="log-heading"></div>
+      </section>
+    </div>
+
+    <details>
+      <summary>Live Server での実行手順</summary>
+      <ol>
+        <li>VRoid Studio から VRM 0.x 形式でエクスポートし、<code>avatar.vrm</code> の名前でこの教材の3~5ファイルと同じフォルダに保存します。</li>
+        <li>VOICEVOX を起動します。Chrome で <code>http://127.0.0.1:50021/docs</code> が開けば、エンジンと接続できます。</li>
+        <li>VS Code で教材フォルダを開き、<code>voice5.html</code> を右クリックして「Open with Live Server」を選びます。Chrome で <code>http://127.0.0.1:5500/voice4.html</code> など、Live Server が表示したポートのローカル URL を開きます。ライブラリの読み込みにはインターネット接続が必要です。</li>
+        <li>まず文章を入力して読み上げと口の動きを確認します。次に「録音開始」を押し、マイクの使用を許可して短い文を話します。認識結果が表示され、マイク入力が終わるとアバターが読み上げます。</li>
+      </ol>
+      <p>音声認識はブラウザのサービスを利用するため、音声が外部の認識サービスに送られる場合があります。VOICEVOX による読み上げはこの端末で行います。</p>
+    </details>
+  </main>
+</body>
+</html>
